@@ -435,7 +435,7 @@ export function updateAll(event) {
     } else if (id === 'phanta_pill') {
         const stabilizer = inputs.stab || 0;
         const methylolReduction = (inputs.methylol || 0) * 0.75;
-        const acidBaseAmount = stabilizer / (20 * acidBasePurity);
+        const acidBaseAmount = stabilizer / (6.8 * acidBasePurity);
         const baseAmount = (numericValues.get('phantaAcidRemainder') || 0) / neutralizerPurity;
         const reducingAmount = methylolReduction / reducingPurity;
         updateText('amt-stab', `${fmt(acidBaseAmount)} ${t('label_ml')}` + getMeasurementHtml(acidBaseAmount, {
