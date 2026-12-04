@@ -151,6 +151,23 @@ function updatePortionedText(id, rows, amountForBatch, {
         return { count: row.count, amount, measuredAmount };
     });
     const total = rowAmounts.reduce((sum, row) => sum + row.amount * row.count, 0);
+
+    // A single batch needs neither a portion breakdown nor duplicate totals.
+    if (rowAmounts.length === 1 && rowAmounts[0].count === 1) {
+        const amount = rowAmounts[0].measuredAmount;
+        const label = wholeMlOnly
+            ? t('alcohol_single_line', {
+                amount: String(amount),
+                pureAmount: fmt(amount * alcoholStrength)
+            })
+            : `${amountFormatter(amount)} ${t('label_ml')}`;
+        const measurement = wholeMlOnly
+            ? getMeasurementHtml(amount, { wholeMlOnly: true })
+            : getMeasurementHtml(amount, { precisionLabel, showPills });
+        updateText(id, `<div>${label}${measurement}</div>`);
+        return;
+    }
+
     const rowHtml = rowAmounts.map((row, index) => {
         const perBatch = row.measuredAmount;
         const amountText = wholeMlOnly ? String(perBatch) : amountFormatter(perBatch);
